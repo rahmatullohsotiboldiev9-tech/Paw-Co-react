@@ -43,7 +43,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             <Stack className="menu" direction="row">
                 <Box>
                     <NavLink to="/">
-                        <img className="brand-logo" src="/icons/burak.svg" alt="Burak logo" />
+
                     </NavLink>
                 </Box>
 

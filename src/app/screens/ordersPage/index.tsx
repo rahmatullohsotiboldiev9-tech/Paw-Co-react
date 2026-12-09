@@ -35,7 +35,7 @@ export default function OrdersPage() {
   const { orderBuilder, authMember } = useGlobals();
   const navigate = useNavigate();
   const [value, setValue] = useState("1");
-  const [orderInquiry, setOrderInquiry] = useState<OrderInquiry>({
+  const [orderInquiry] = useState<OrderInquiry>({
     page: 1,
     limit: 5,
     orderStatus: OrderStatus.PAUSE,

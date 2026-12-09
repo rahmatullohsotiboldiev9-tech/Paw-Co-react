@@ -181,3 +181,19 @@
   line-height: 26px;
   color: #4f547b;
 }
+
+/* Help page tabs */
+.help-page .MuiTab-root {
+  color: #9a6d42;
+  /* FAQ, CONTACT (unselected) */
+}
+
+.help-page .MuiTab-root.Mui-selected {
+  color: #2b1e16;
+  /* TERMS (selected) */
+}
+
+.help-page .MuiTabs-indicator {
+  background-color: #f29b4b;
+  /* underline under the active tab */
+}
