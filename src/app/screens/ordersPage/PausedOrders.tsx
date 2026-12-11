@@ -12,6 +12,7 @@ import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import OrderCard, { EmptyOrders } from "./OrderCard";
+import { getMissingFields } from "../../../lib/utils/validation";
 
 /** REDUX SLICE & SELECTOR */
 const pausedOrdersRetriever = createSelector(
@@ -54,7 +55,14 @@ export default function PausedOrders(props: PausedOrdersProps) {
     try {
       if (!authMember) throw new Error(Messages.error2);
 
-      const orderId = e.currentTarget.value;
+      const missing = getMissingFields(authMember);
+      if (missing.length > 0) {
+        throw new Error(
+          `Please fill in your ${missing.join(", ")} in your profile before paying.`
+        );
+      }
+
+      const orderId = e.currentTarget.value;   // <- only ONE of these
       const input: OrderUpdateInput = {
         orderId: orderId,
         orderStatus: OrderStatus.PROCESS,
