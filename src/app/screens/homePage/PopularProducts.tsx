@@ -10,37 +10,44 @@ import Typography from "@mui/joy/Typography";
 import { CssVarsProvider } from "@mui/joy/styles";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
-
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrievePopularDishes } from "./selector";
+import { useNavigate } from "react-router-dom";
+import { retrievePopularProducts } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
 
 /** REDUX SLICE & SELECTOR */
-const popularDishesRetriever = createSelector(
-    retrievePopularDishes,
-    (popularDishes) => ({ popularDishes })
+const popularProductsRetriever = createSelector(
+    retrievePopularProducts,
+    (popularProducts) => ({ popularProducts: popularProducts })
 );
 
+export default function PopularProducts() {
+    const { popularProducts } = useSelector(popularProductsRetriever);
+    const navigate = useNavigate();
 
-export default function PopularDishes() {
-    const { popularDishes } = useSelector(popularDishesRetriever);
-
-
+    /** HANDLERS */
+    const chooseProductHandler = (id: string) => {
+        navigate(`/products/${id}`);
+    };
 
     return (
         <div className="popular-dishes-frame">
             <Container>
                 <Stack className="popular-section">
-                    <Box className="category-title">Popular Dishes</Box>
+                    <Box className="category-title">Popular Products</Box>
                     <Stack className="cards-frame">
-                        {popularDishes.length !== 0 ? (
-                            popularDishes.map((product: Product) => {
+                        {popularProducts.length !== 0 ? (
+                            popularProducts.map((product: Product) => {
                                 const imagePath = `${serverApi}/${product.productImages[0]}`;
                                 return (
                                     <CssVarsProvider key={product._id}>
-                                        <Card className="card">
+                                        <Card
+                                            className="card"
+                                            onClick={() => chooseProductHandler(product._id)}
+                                            sx={{ cursor: "pointer" }}
+                                        >
                                             <CardCover>
                                                 <img src={imagePath} alt={product.productName} />
                                             </CardCover>
@@ -106,7 +113,6 @@ export default function PopularDishes() {
                     </Stack>
                 </Stack>
             </Container>
-
         </div>
     );
 }

@@ -1,5 +1,5 @@
 import React, { ChangeEvent, useEffect, useState } from "react";
-import { Box, Button, Container, Stack } from "@mui/material";
+import { Box, Button, Container, FormControl, MenuItem, Select, Stack } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
@@ -28,11 +28,18 @@ const productsRetriever = createSelector(retrieveProducts, (products) => ({
   products,
 }));
 
-
 interface ProductsProps {
   onAdd: (item: CartItem) => void;
 }
 
+/** Pet shop categories (must match the backend ProductCollection enum) */
+const CATEGORIES: { label: string; value: ProductCollection }[] = [
+  { label: "Food", value: ProductCollection.FOOD },
+  { label: "Accessories", value: ProductCollection.ACCESSORIES },
+  { label: "Health", value: ProductCollection.HEALTH },
+  { label: "Bedding", value: ProductCollection.BEDDING },
+  { label: "Other", value: ProductCollection.OTHER },
+];
 
 export default function Products(props: ProductsProps) {
   const { onAdd } = props;
@@ -42,12 +49,11 @@ export default function Products(props: ProductsProps) {
     page: 1,
     limit: 8,
     order: "createdAt",
-    productCollection: ProductCollection.DISH,
+    productCollection: ProductCollection.FOOD,
     search: "",
   });
   const [searchText, setSearchText] = useState<string>("");
   const navigate = useNavigate();
-
 
   useEffect(() => {
     const product = new ProductService();
@@ -65,7 +71,6 @@ export default function Products(props: ProductsProps) {
     }
   }, [searchText]);
 
-
   /** HANDLERS */
 
   const searchCollectionHandler = (collection: ProductCollection) => {
@@ -81,16 +86,14 @@ export default function Products(props: ProductsProps) {
   const searchProductHandler = () => {
     productSearch.search = searchText;
     setProductSearch({ ...productSearch });
-
-  }
+  };
   const paginationHandler = (e: ChangeEvent<any>, value: number) => {
     productSearch.page = value;
     setProductSearch({ ...productSearch });
   };
-  const chooseDishHandler = (id: string) => {
+  const chooseProductHandler = (id: string) => {
     navigate(`/products/${id}`);
   };
-
 
   return (
     <div className={"products"}>
@@ -98,13 +101,13 @@ export default function Products(props: ProductsProps) {
         <Stack flexDirection={"column"} alignItems={"center"}>
           <Stack className={"avatar-big-box"}>
             <Stack className={"top-text"}>
-              <p>Bumarak Restaurant</p>
+              <p>PAW & CO Products</p>
               <Stack className={"single-search-big-box"}>
                 <input
                   type={"search"}
                   className={"single-search-input"}
                   name={"singleResearch"}
-                  placeholder={"Type here"}
+                  placeholder={"Search pet products"}
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
                   onKeyDown={(e) => {
@@ -123,100 +126,55 @@ export default function Products(props: ProductsProps) {
             </Stack>
           </Stack>
 
-          <Stack className={"dishes-filter-section"}>
-            <Stack className={"dishes-filter-box"}>
-              <Button
-                variant={"contained"}
-                className={"order"}
-                color={
-                  productSearch.order === "createdAt" ? "primary" : "secondary"
-                }
-                onClick={() => searchOrderHandler("createdAt")}
-              >
-                New
-              </Button>
-              <Button
-                variant={"contained"}
-                className={"order"}
-                color={
-                  productSearch.order === "productPrice" ? "primary" : "secondary"
-                }
-                onClick={() => searchOrderHandler("productPrice")}
-
-              >
-                Price
-              </Button>
-              <Button
-                variant={"contained"}
-                className={"order"}
-                color={
-                  productSearch.order === "productViews" ? "primary" : "secondary"
-                }
-                onClick={() => searchOrderHandler("productViews")}
-
-              >
-                Views
-              </Button>
+          {/* Categories: now directly under the title, above New / Price / Views */}
+          <Stack className={"category-row"}>
+            <Stack className={"category-row-box"}>
+              {CATEGORIES.map((category) => (
+                <Button
+                  key={category.value}
+                  variant={"contained"}
+                  color={
+                    productSearch.productCollection === category.value
+                      ? "primary"
+                      : "secondary"
+                  }
+                  onClick={() => searchCollectionHandler(category.value)}
+                >
+                  {category.label}
+                </Button>
+              ))}
             </Stack>
           </Stack>
 
+          <Stack className={"dishes-filter-section"}>
+            <FormControl size="small" className={"sort-select"}>
+              <Select
+                value={productSearch.order}
+                onChange={(e) => searchOrderHandler(e.target.value as string)}
+              >
+                <MenuItem value="createdAt">Newest</MenuItem>
+                <MenuItem value="productPrice">Price: low to high</MenuItem>
+                <MenuItem value="productViews">Most popular</MenuItem>
+              </Select>
+            </FormControl>
+          </Stack>
+
           <Stack className={"list-category-section"}>
-            <Stack className={"product-category"}>
-              <div className={"category-main"}>
-                <Button
-                  variant={"contained"}
-                  color={"secondary"}
-                  onClick={() => searchCollectionHandler(ProductCollection.OTHER)}
-                >
-
-                  Other
-                </Button>
-                <Button variant={"contained"} color={productSearch.productCollection === ProductCollection.DESSERT
-                  ? "primary"
-                  : "secondary"}
-                  onClick={() => searchCollectionHandler(ProductCollection.DESSERT)}
-                >
-                  Dessert
-                </Button>
-                <Button variant={"contained"} color={productSearch.productCollection === ProductCollection.DRINK
-                  ? "primary"
-                  : "secondary"}
-                  onClick={() => searchCollectionHandler(ProductCollection.DRINK)}
-                >
-                  Drink
-                </Button>
-                <Button variant={"contained"} color={productSearch.productCollection === ProductCollection.SALAD
-                  ? "primary"
-                  : "secondary"}
-                  onClick={() => searchCollectionHandler(ProductCollection.SALAD)}
-                >
-                  Salad
-                </Button>
-                <Button variant={"contained"} color={
-                  productSearch.productCollection === ProductCollection.DISH
-                    ? "primary"
-                    : "secondary"}
-                  onClick={() => searchCollectionHandler(ProductCollection.DISH)}
-                >
-                  Dish
-                </Button>
-              </div>
-            </Stack>
-
             <Stack className={"product-wrapper"}>
               {products.length !== 0 ? (
                 products.map((product: Product) => {
-                  const imagePath = `${serverApi}/${product.productImages[0]}`
+                  const imagePath = `${serverApi}/${product.productImages[0]}`;
+                  // Pet food is sold by weight; everything else by size
                   const sizeVolume =
-                    product.productCollection === ProductCollection.DRINK
-                      ? product.productVolume + " litre"
+                    product.productCollection === ProductCollection.FOOD
+                      ? product.productVolume + " kg"
                       : product.productSize + " size";
                   return (
                     <Stack
                       key={product._id}
                       className={"product-card"}
                       sx={{ cursor: "pointer" }}
-                      onClick={() => chooseDishHandler(product._id)}
+                      onClick={() => chooseProductHandler(product._id)}
                     >
                       <Stack
                         className={"product-img"}
@@ -247,15 +205,23 @@ export default function Products(props: ProductsProps) {
                           sx={{ right: "36px" }}
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <Badge badgeContent={product.productViews} color="secondary">
-                            <RemoveRedEyeIcon sx={{
-                              color: product.productViews === 0 ? "gray" : "white",
-                            }} />
+                          <Badge
+                            badgeContent={product.productViews}
+                            color="secondary"
+                          >
+                            <RemoveRedEyeIcon
+                              sx={{
+                                color:
+                                  product.productViews === 0 ? "gray" : "white",
+                              }}
+                            />
                           </Badge>
                         </Button>
                       </Stack>
                       <Box className={"product-desc"}>
-                        <span className={"product-title"}>{product.productName}</span>
+                        <span className={"product-title"}>
+                          {product.productName}
+                        </span>
                         <div className={"product-desc"}>
                           <MonetizationOnIcon />
                           {product.productPrice}
@@ -272,9 +238,11 @@ export default function Products(props: ProductsProps) {
 
           <Stack className={"pagination-section"}>
             <Pagination
-              count={products.length !== 0
-                ? productSearch.page + 1
-                : productSearch.page}
+              count={
+                products.length !== 0
+                  ? productSearch.page + 1
+                  : productSearch.page
+              }
               page={productSearch.page}
               renderItem={(item) => (
                 <PaginationItem
@@ -294,19 +262,20 @@ export default function Products(props: ProductsProps) {
 
       <div className={"brands-logo"}>
         <Container className={"family-brands"}>
-          <Box className={"category-title"}>Our Family Brands</Box>
+          <Box className={"category-title"}>Our Partner Brands</Box>
           <Stack className={"brand-list"}>
+            {/* TODO: replace these with your own pet brand logos */}
             <Box className={"review-box"}>
-              <img src={"/img/gurme.webp"} />
+              <img src={"/img/gurme.webp"} alt="brand 1" />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/seafood.webp"} />
+              <img src={"/img/seafood.webp"} alt="brand 2" />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/doner.webp"} />
+              <img src={"/img/doner.webp"} alt="brand 3" />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/sweets.webp"} />
+              <img src={"/img/sweets.webp"} alt="brand 4" />
             </Box>
           </Stack>
         </Container>
@@ -315,7 +284,7 @@ export default function Products(props: ProductsProps) {
       <div className={"address"}>
         <Container>
           <Stack className={"address-area"}>
-            <Box className={"title"}>Our address</Box>
+            <Box className={"title"}>Visit our store</Box>
             <iframe
               style={{ marginTop: "60px" }}
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96326.03685561026!2d28.92022666528895!3d41.02112846139867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab82bea99445f%3A0x6ed7f4baceb4476c!2sMaiden&#39;s%20Tower!5e0!3m2!1sen!2skr!4v1757106097524!5m2!1sen!2skr"

@@ -158,7 +158,7 @@ export default function Basket(props: BasketProps) {
           {cartItems.length !== 0 ? (
             <Box className={"basket-summary"}>
               <div className={"summary"}>
-                <h3 className={"summary-title"}>Summary</h3>
+                <h3 className={"summary-title"}>Basket info:</h3>
                 <div className={"summary-row"}></div>
                 {shippingCost > 0 && (
                   <div className={"summary-hint"}>

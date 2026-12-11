@@ -19,17 +19,14 @@ import { useNavigate } from "react-router-dom";
 import { serverApi } from "../../../lib/config";
 import { MemberType } from "../../../lib/enums/member.enum";
 
-
-
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
   setPausedOrders: (data: Order[]) => dispatch(setPausedOrders(data)),
   setProcessOrders: (data: Order[]) => dispatch(setProcessOrders(data)),
-  setFinishedOrders: (data: Order[]) => dispatch(setFinishedOrders(data))
+  setFinishedOrders: (data: Order[]) => dispatch(setFinishedOrders(data)),
 });
 
 export default function OrdersPage() {
-
   const { setPausedOrders, setProcessOrders, setFinishedOrders } =
     actionDispatch(useDispatch());
   const { orderBuilder, authMember } = useGlobals();
@@ -61,29 +58,30 @@ export default function OrdersPage() {
   }, [orderInquiry, orderBuilder]);
 
   /** HANDLERS */
-
   const handleChange = (e: SyntheticEvent, newValue: string) => {
     setValue(newValue);
   };
+
   if (!authMember) navigate("/");
+
   return (
     <div className={"order-page"}>
       <Container className="order-container">
         <Stack className={"order-left"}>
           <TabContext value={value}>
             <Box className={"order-nav-frame"}>
-              <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                <Tabs
-                  value={value}
-                  onChange={handleChange}
-                  aria-label="basic tabs example"
-                  className={"table_list"}
-                >
-                  <Tab label="PAUSED ORDERS" value={"1"} />
-                  <Tab label="PROCESS ORDERS" value={"2"} />
-                  <Tab label="FINISHED ORDERS" value={"3"} />
-                </Tabs>
-              </Box>
+              <Tabs
+                value={value}
+                onChange={handleChange}
+                aria-label="Order status"
+                className={"order-tabs"}
+                variant={"fullWidth"}
+                TabIndicatorProps={{ style: { display: "none" } }}
+              >
+                <Tab label="Paused orders" value={"1"} />
+                <Tab label="Process orders" value={"2"} />
+                <Tab label="Finished orders" value={"3"} />
+              </Tabs>
             </Box>
             <Stack className={"order-main-content"}>
               <PausedOrders setValue={setValue} />
@@ -98,21 +96,29 @@ export default function OrdersPage() {
             <Box className={"member-box"}>
               <div className={"order-user-img"}>
                 <img
-                  src={authMember?.memberImage
-                    ? `${serverApi}/${authMember?.memberImage}`
-                    : "/icons/default-user.svg"}
+                  src={
+                    authMember?.memberImage
+                      ? `${serverApi}/${authMember?.memberImage}`
+                      : "/icons/default-user.svg"
+                  }
                   className={"order-user-avatar"}
+                  alt={authMember?.memberNick ?? "User"}
                 />
                 <div className={"order-user-icon-box"}>
                   <img
-                    src={authMember?.memberType === MemberType.RESTAURANT
-                      ? "/icons/restaurant.svg"
-                      : "/icons/user-badge.svg"}
+                    src={
+                      authMember?.memberType === MemberType.SHOP
+                        ? "/icons/restaurant.svg"
+                        : "/icons/user-badge.svg"
+                    }
                     className={"order-user-prof-img"}
+                    alt=""
                   />
                 </div>
               </div>
-              <span className={"order-user-name"}>{authMember?.memberNick}</span>
+              <span className={"order-user-name"}>
+                {authMember?.memberNick}
+              </span>
               <span className={"order-user-prof"}>{authMember?.memberType}</span>
             </Box>
             <Box className={"liner"}></Box>
@@ -120,8 +126,11 @@ export default function OrdersPage() {
               <div style={{ display: "flex" }}>
                 <LocationOnIcon />
               </div>
-              <div className={"spec-address-txt"}>{authMember?.memberAddress ?
-                authMember.memberAddress : " Do not exist "}</div>
+              <div className={"spec-address-txt"}>
+                {authMember?.memberAddress
+                  ? authMember.memberAddress
+                  : " Do not exist "}
+              </div>
             </Box>
           </Box>
           <Box className={"order-info-box"} sx={{ mt: "15px" }}>
@@ -130,12 +139,14 @@ export default function OrdersPage() {
               name={"cardNumber"}
               placeholder={"Card number : **** 4090 2002 7495"}
               className={"card-input"}
+              aria-label="Card number"
             />
             <div
               style={{
                 display: "flex",
                 flexDirection: "row",
                 justifyContent: "space-between",
+                width: "100%",
               }}
             >
               <input
@@ -143,12 +154,14 @@ export default function OrdersPage() {
                 name={"cardPeriod"}
                 placeholder={"07 / 24"}
                 className={"card-half-input"}
+                aria-label="Expiry date"
               />
               <input
                 type={"text"}
                 name={"cardCVV"}
                 placeholder={"CVV : 010"}
                 className={"card-half-input"}
+                aria-label="CVV"
               />
             </div>
             <input
@@ -156,12 +169,13 @@ export default function OrdersPage() {
               name={"cardCreator"}
               placeholder={"Justin Robertson"}
               className={"card-input"}
+              aria-label="Name on card"
             />
             <div className={"cards-box"}>
-              <img src={"/icons/western-card.svg"} />
-              <img src={"/icons/master-card.svg"} />
-              <img src={"/icons/paypal-card.svg"} />
-              <img src={"/icons/visa-card.svg"} />
+              <img src={"/icons/western-card.svg"} alt="Western Union" />
+              <img src={"/icons/master-card.svg"} alt="Mastercard" />
+              <img src={"/icons/paypal-card.svg"} alt="PayPal" />
+              <img src={"/icons/visa-card.svg"} alt="Visa" />
             </div>
           </Box>
         </Stack>

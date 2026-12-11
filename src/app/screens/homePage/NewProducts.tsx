@@ -9,55 +9,64 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import Divider from "../../components/divider";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveNewDishes } from "./selector";
+import { useNavigate } from "react-router-dom";
+import { retrieveNewProducts } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
 import { ProductCollection } from "../../../lib/enums/product.enums";
 
 /** REDUX SLICE & SELECTOR */
-const newDishesRetriever = createSelector(retrieveNewDishes, (newDishes) => ({
-    newDishes,
+const newProductsRetriever = createSelector(retrieveNewProducts, (newProducts) => ({
+    newProducts: newProducts,
 }));
 
-export default function NewDishes() {
-    const { newDishes } = useSelector(newDishesRetriever);
+export default function NewProducts() {
+    const { newProducts } = useSelector(newProductsRetriever);
+    const navigate = useNavigate();
 
-    console.log("newDishes:", newDishes);
+    /** HANDLERS */
+    const chooseProductHandler = (id: string) => {
+        navigate(`/products/${id}`);
+    };
 
     return (
         <div className={"new-products-frame"}>
             <Container>
                 <Stack className={"main"}>
-                    <Box className={"category-title"}>Fresh Menu</Box>
+                    <Box className={"category-title"}>New Arrivals</Box>
                     <Stack className={"cards-frame"}>
                         <CssVarsProvider>
-                            {newDishes.length !== 0 ? (
-                                newDishes.map((product: Product) => {
+                            {newProducts.length !== 0 ? (
+                                newProducts.map((product: Product) => {
                                     const imagePath = `${serverApi}/${product.productImages[0]}`;
-                                    const sizeVolume = product.productCollection === ProductCollection.DRINK
+                                    const sizeVolume = product.productCollection === ProductCollection.Volume
                                         ? product.productVolume + "l"
                                         : product.productSize + " size";
                                     return (
-                                        <Card key={product._id} variant="outlined" className={"card"}>
+                                        <Card
+                                            key={product._id}
+                                            variant="outlined"
+                                            className={"card"}
+                                            onClick={() => chooseProductHandler(product._id)}
+                                            sx={{ cursor: "pointer" }}
+                                        >
                                             <CardOverflow>
                                                 <div className="product-sale">{sizeVolume}</div>
                                                 <AspectRatio ratio="1">
-                                                    <img src={imagePath} alt="" />
+                                                    <img src={imagePath} alt={product.productName} />
                                                 </AspectRatio>
                                             </CardOverflow>
 
                                             <CardOverflow variant="soft" className="product-detail">
                                                 <Stack className="info">
                                                     <Stack sx={{ flexDirection: "row" }}>
-                                                        <Typography
-                                                            className={"title"}
-
-                                                            noWrap
-                                                        >
+                                                        <Typography className={"title"} noWrap>
                                                             {product.productName}
                                                         </Typography>
                                                         <Divider width="2" height="24" bg="#d9d9d9" />
-                                                        <Typography className={"price"}>${product.productPrice}</Typography>
+                                                        <Typography className={"price"}>
+                                                            ${product.productPrice}
+                                                        </Typography>
                                                     </Stack>
                                                     <Stack>
                                                         <Typography className={"views"}>

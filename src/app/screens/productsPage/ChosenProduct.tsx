@@ -1,10 +1,11 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Container, Stack, Box } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperClass } from "swiper/types";
+import CheckIcon from "@mui/icons-material/Check";
+import SortIcon from "@mui/icons-material/Sort";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
-import Divider from "../../components/divider";
-import Button from "@mui/material/Button";
-import Rating from "@mui/material/Rating";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/navigation";
@@ -30,17 +31,12 @@ const actionDispatch = (dispatch: Dispatch) => ({
 });
 const chosenProductRetriever = createSelector(
   retrieveChosenProduct,
-  (chosenProduct) => ({
-    chosenProduct,
-  })
+  (chosenProduct) => ({ chosenProduct })
 );
 const restaurantRetriever = createSelector(
   retrieveRestaurant,
-  (restaurant) => ({
-    restaurant,
-  })
+  (restaurant) => ({ restaurant })
 );
-
 
 interface ChosenProductsProps {
   onAdd: (item: CartItem) => void;
@@ -53,6 +49,9 @@ export default function ChosenProduct(props: ChosenProductsProps) {
   const { chosenProduct } = useSelector(chosenProductRetriever);
   const { restaurant } = useSelector(restaurantRetriever);
 
+  const [thumbsSwiper, setThumbsSwiper] = useState<SwiperClass | null>(null);
+  const [showFullDesc, setShowFullDesc] = useState<boolean>(false);
+
   useEffect(() => {
     if (!productId) return;
 
@@ -61,77 +60,132 @@ export default function ChosenProduct(props: ChosenProductsProps) {
       .getProduct(productId)
       .then((data) => setChosenProduct(data))
       .catch((err) => console.log(err));
-    const member = new MemberService
+
+    const member = new MemberService();
     member
       .getRestaurant()
       .then((data) => setRestaurant(data))
       .catch((err) => console.log(err));
-  }, []);
+  }, [productId]);
+
   if (!chosenProduct) return null;
+
+  const addToBasketHandler = (e: React.MouseEvent) => {
+    onAdd({
+      _id: chosenProduct._id,
+      quantity: 1,
+      name: chosenProduct.productName,
+      price: chosenProduct.productPrice,
+      image: chosenProduct.productImages[0],
+    });
+    e.stopPropagation();
+  };
+
+  const description = chosenProduct.productDesc || "No description";
+  const isLong = description.length > 140;
+
   return (
     <div className={"chosen-product"}>
       <Box className={"title"}>Product Detail</Box>
+
       <Container className={"product-container"}>
+        {/* LEFT: big image + thumbnails */}
         <Stack className={"chosen-product-slider"}>
           <Swiper
-            loop={true}
+            loop={false}
             spaceBetween={10}
             navigation={true}
+            thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
             modules={[FreeMode, Navigation, Thumbs]}
             className="swiper-area"
           >
-            {chosenProduct?.productImages.map((ele: string, index: number) => {
-              const imagePath = `${serverApi}/${ele}`;
-              return (
-                <SwiperSlide key={index}>
-                  <img className="slider-image" src={imagePath} />
-                </SwiperSlide>
-              );
-            })}
+            {chosenProduct.productImages.map((ele: string, index: number) => (
+              <SwiperSlide key={index}>
+                <img
+                  className="slider-image"
+                  src={`${serverApi}/${ele}`}
+                  alt={chosenProduct.productName}
+                />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+
+          <Swiper
+            onSwiper={setThumbsSwiper}
+            spaceBetween={12}
+            slidesPerView={4}
+            freeMode={true}
+            watchSlidesProgress={true}
+            modules={[FreeMode, Navigation, Thumbs]}
+            className="thumbs-area"
+          >
+            {chosenProduct.productImages.map((ele: string, index: number) => (
+              <SwiperSlide key={index}>
+                <img
+                  className="thumb-image"
+                  src={`${serverApi}/${ele}`}
+                  alt={`${chosenProduct.productName} ${index + 1}`}
+                />
+              </SwiperSlide>
+            ))}
           </Swiper>
         </Stack>
-        <Stack className={"chosen-product-info"}>
-          <Box className={"info-box"}>
-            <strong className={"product-name"}>{chosenProduct?.productName}</strong>
-            <span className={"resto-name"}>{restaurant?.memberNick}</span>
-            <span className={"resto-name"}>{restaurant?.memberPhone}</span>
-            <Box className={"rating-box"}>
-              <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
-              <div className={"evaluation-box"}>
-                <div className={"product-view"}>
-                  <RemoveRedEyeIcon sx={{ mr: "10px" }} />
-                  <span>{chosenProduct?.productViews}</span>
-                </div>
-              </div>
-            </Box>
-            <p className={"product-desc"}>{
-              chosenProduct?.productDesc ?
-                chosenProduct?.productDesc : " No Describtion"
-            }</p>
-            <Divider height="1" width="100%" bg="#000000" />
-            <div className={"product-price"}>
-              <span>Price:</span>
-              <span>{chosenProduct?.productPrice}</span>
-            </div>
-            <div className={"button-box"}>
 
-              <Button
-                variant="contained"
-                onClick={(e) => {
-                  onAdd({
-                    _id: chosenProduct._id,
-                    quantity: 1,
-                    name: chosenProduct.productName,
-                    price: chosenProduct.productPrice,
-                    image: chosenProduct.productImages[0],
-                  });
-                  e.stopPropagation();
-                }}
-              >Add To Basket</Button>
+        {/* RIGHT: info */}
+        <Stack className={"chosen-product-info"}>
+          <h1 className={"product-name"}>{chosenProduct.productName}</h1>
+          <div className={"product-price-big"}>${chosenProduct.productPrice}</div>
+
+          <div className={"stock-row"}>
+            <span className={"stock-check"}>
+              <CheckIcon />
+            </span>
+            <span className={"stock-text"}>
+              {chosenProduct.productLeftCount
+                ? `${chosenProduct.productLeftCount} pcs available`
+                : "In stock"}
+            </span>
+          </div>
+
+          <div className={"category-row"}>
+            <SortIcon />
+            <span>{chosenProduct.productCollection}</span>
+            <span className={"views"}>
+              <RemoveRedEyeIcon sx={{ fontSize: 18 }} />
+              {chosenProduct.productViews}
+            </span>
+          </div>
+
+          <p className={`product-desc ${showFullDesc ? "open" : ""}`}>{description}</p>
+          {isLong && (
+            <button
+              type="button"
+              className={"read-more"}
+              onClick={() => setShowFullDesc(!showFullDesc)}
+            >
+              {showFullDesc ? "Show less" : "Read more"}
+            </button>
+          )}
+
+          {restaurant?.memberNick && (
+            <div className={"seller-line"}>
+              <strong>{restaurant.memberNick}</strong>
+              {restaurant.memberPhone ? ` · ${restaurant.memberPhone}` : ""}
             </div>
-          </Box>
+          )}
         </Stack>
       </Container>
+
+      {/* BOTTOM BAR */}
+      <div className={"bottom-bar"}>
+        <Container className={"bottom-bar-inner"}>
+          <span className={"bottom-price"}>${chosenProduct.productPrice}</span>
+          <button type="button" className={"add-basket-btn"} onClick={addToBasketHandler}>
+            Add to basket
+            <ShoppingCartOutlinedIcon />
+          </button>
+        </Container>
+      </div>
     </div>
   );
 }

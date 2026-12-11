@@ -11,7 +11,7 @@ export default function Advertisement() {
                 playsInline
                 data-video-media=""
             >
-                <source type="video/mp4" src="video/burak-ads.mp4" />
+                <source type="video/mp4" src="video/623670f4-ce8b-4083-8555-5dba8bc9b010.mp4" />
             </video>
         </div>
     );

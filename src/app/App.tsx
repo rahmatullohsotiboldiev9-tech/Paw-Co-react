@@ -14,6 +14,7 @@ import { sweetErrorHandling, sweetTopSuccessAlert } from "../lib/sweetAlert";
 import { Messages } from "../lib/config";
 import MemberService from "./services/MemberService ";
 import { useGlobals } from "./hooks/useGlobals";
+
 import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
@@ -85,7 +86,9 @@ function App() {
         <Route path="/member-page" element={<UserPage />} />
         <Route path="/help" element={<HelpPage />} />
         <Route path="/" element={<HomePage />} />
+
       </Routes>
+
       <Footer />
       <AuthenticationModal
         signupOpen={signupOpen}
