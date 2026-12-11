@@ -6,10 +6,14 @@ import { useGlobals } from "../../hooks/useGlobals";
 
 const Footers = styled.div`
   width: 100%;
-  min-height: 520px;
+  min-height: 420px;
   display: flex;
-  background: #343434;
-  background-size: cover;
+  background: linear-gradient(180deg, #161d20 0%, #0d1518 100%);
+  border-top: 3px solid #d7b686;
+
+  & > .MuiContainer-root {
+    flex: 1;
+  }
 `;
 
 export default function Footer() {
@@ -18,8 +22,18 @@ export default function Footer() {
   return (
     <Footers>
       <Container>
-        <Stack direction="row" sx={{ mt: "45px" }}>
-          <Stack direction="column" style={{ width: "340px" }}>
+        <Stack
+          direction="row"
+          sx={{
+            mt: "45px",
+            flexWrap: "wrap",
+            gap: "60px",
+            justifyContent: "space-between",
+          }}
+
+        >
+          {/* Brand column */}
+          <Stack direction="column" sx={{ width: "340px", maxWidth: "100%" }}>
             <Box>
               <img width={"100px"} src={"/icons/pet-care.png"} alt="Paw & Co logo" />
             </Box>
@@ -36,51 +50,49 @@ export default function Footer() {
             </Box>
           </Stack>
 
-          <Stack sx={{ ml: "290px" }} direction="row">
+          {/* Links + contact columns */}
+          <Stack direction="row" sx={{ gap: "100px", flexWrap: "wrap" }}>
             <Stack>
-              <Box>
-                <Box className={"foot-category-title"}>Sections</Box>
-                <Box className={"foot-category-link"}>
-                  <Link to="/">Home</Link>
-                  <Link to="/products">Shop</Link>
-                  {authMember && <Link to="/orders">My Orders</Link>}
-                  <Link to="/help">Help & FAQ</Link>
-                </Box>
+              <Box className={"foot-category-title"}>Sections</Box>
+              <Box className={"foot-category-link"}>
+                <Link to="/">Home</Link>
+                <Link to="/products">Shop</Link>
+                {authMember && <Link to="/orders">My Orders</Link>}
+                <Link to="/help">Help & FAQ</Link>
+              </Box>
+            </Stack>
+            <Stack>
+              <Box className={"foot-category-title"}>Shop by pet</Box>
+              <Box className={"foot-category-link"}>
+                <Link to="/products?category=dog">Dogs</Link>
+                <Link to="/products?category=cat">Cats</Link>
+                <Link to="/products?category=small">Small pets</Link>
+                <Link to="/products?category=toys">Toys</Link>
               </Box>
             </Stack>
 
-            <Stack sx={{ ml: "290px" }}>
-              <Box>
-                <Box className={"foot-category-title"}>Find us</Box>
-                <Box
-                  className={"foot-category-link"}
-                  sx={{
-                    mt: "20px",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <Box className={"find-us"} sx={{ display: "flex", flexDirection: "row" }}>
-                    <span>Store :</span>
-                    <div>Busan,South Korea</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>Phone :</span>
-                    <div>+00 000 000 0000</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>Email :</span>
-                    <div>hello@pawandco.com</div>
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>Open: 24 hours</span>
 
-                  </Box>
-                  <Box className={"find-us"}>
-                    <span>Delivery :</span>
-                    <div>Fast delivery to your door</div>
-                  </Box>
+            <Stack>
+              <Box className={"foot-category-title"}>Contact us</Box>
+              <Box
+                className={"foot-category-link"}
+                sx={{ mt: "20px", display: "flex", flexDirection: "column", gap: "14px" }}
+              >
+                <Box className={"find-us"}>
+                  <span>Customer support</span>
+                  <div>+00 000 000 0000</div>
+                </Box>
+                <Box className={"find-us"}>
+                  <span>Email</span>
+                  <div>hello@pawandco.com</div>
+                </Box>
+                <Box className={"find-us"}>
+                  <span>Support hours</span>
+                  <div>Open 24 hours</div>
+                </Box>
+                <Box className={"find-us"}>
+                  <span>Delivery</span>
+                  <div>Free shipping over $100</div>
                 </Box>
               </Box>
             </Stack>
@@ -89,7 +101,7 @@ export default function Footer() {
 
         <Stack
           style={{ border: "1px solid #f7f9f9", width: "100%", opacity: "0.2" }}
-          sx={{ mt: "80px" }}
+          sx={{ mt: "60px" }}
         ></Stack>
         <Stack className={"copyright-txt"}>
           © {new Date().getFullYear()} Paw & Co. All rights reserved. Made with

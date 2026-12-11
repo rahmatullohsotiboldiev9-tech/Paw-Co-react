@@ -1,104 +1,159 @@
+:root {
+  --f-gold: #d7b686;
+  --f-gold-soft: #e6c98f;
+  --f-text: #d9d6d0;
+  --f-muted: #9a9892;
+}
+
+/* ---------- Brand column ---------- */
+
+
 .foot-desc-txt {
   margin-top: 22px;
-  font-family: "Poppins";
-  font-style: normal;
+  font-family: "Poppins", sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #eeece9;
+  font-size: 15px;
+  line-height: 28px;
+  color: var(--f-text);
 }
 
 .sns-context {
-  margin-top: 17px;
-  width: 137px;
+  margin-top: 22px;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
-
+  gap: 12px;
 }
 
 .sns-context img {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgba(215, 182, 134, 0.12);
   filter: brightness(0) saturate(100%) invert(73%) sepia(54%) saturate(353%) hue-rotate(338deg) brightness(109%) contrast(65%);
-  transition: filter 0.2s;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
 }
 
 .sns-context img:hover {
-  filter: brightness(0) saturate(100%) invert(73%) sepia(54%) saturate(353%) hue-rotate(338deg) brightness(125%) contrast(65%);
+  background: rgba(215, 182, 134, 0.3);
+  transform: translateY(-3px);
 }
 
+/* ---------- Column titles ---------- */
 .foot-category-title {
-  width: 106px;
-  font-family: "Poppins";
-  font-style: normal;
+  width: fit-content;
+  font-family: "Poppins", sans-serif;
   font-weight: 600;
-  font-size: 24px;
+  font-size: 20px;
   line-height: 34px;
-  color: #e4c078;
+  letter-spacing: 0.5px;
+  color: var(--f-gold);
 }
 
+.foot-category-title::after {
+  display: block;
+  content: "";
+  width: 36px;
+  margin-top: 4px;
+  border-bottom: solid 3px var(--f-gold);
+  border-radius: 3px;
+  transition: width 250ms ease-in-out;
+}
+
+.foot-category-title:hover::after {
+  width: 100%;
+}
+
+/* ---------- Links ---------- */
 .foot-category-link {
   margin-top: 20px;
-  height: 170px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 170px;
-  font-family: "Poppins";
-  font-style: normal;
+  gap: 05px;
+  font-family: "Poppins", sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
+  font-size: 15px;
+  line-height: 24px;
 }
 
 .foot-category-link a {
-  color: #E6C98F;
+  width: fit-content;
+  color: var(--f-text);
   text-decoration: none;
   cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
 }
 
+.foot-category-link a::before {
+  content: "🐾";
+  display: inline-block;
+  margin-right: 0;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  vertical-align: middle;
+  transition: width 0.2s, margin 0.2s, opacity 0.2s;
+}
+
+.foot-category-link a:hover {
+  color: var(--f-gold-soft);
+  transform: translateX(4px);
+}
+
+.foot-category-link a:hover::before {
+  width: 18px;
+  margin-right: 6px;
+  opacity: 1;
+}
+
+/* ---------- Contact info ---------- */
 .find-us {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  gap: 0;
 }
 
 .find-us span {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 34px;
-  color: #c9c8c5;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--f-muted);
 }
 
 .find-us div {
-  margin-left: 10px;
-  font-family: "Poppins";
-  font-style: normal;
+  margin-left: 0;
+  font-family: "Poppins", sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #E6C98F
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--f-gold-soft);
 }
 
+/* ---------- Bottom bar ---------- */
 .copyright-txt {
-  margin-top: 17px;
-  font-family: "Poppins";
-  font-style: normal;
+  margin-top: 20px;
+  padding-bottom: 24px;
+  font-family: "Poppins", sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 34px;
-  color: #e3c08d;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+  color: var(--f-muted);
 }
 
-.foot-category-title:after {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #e3c08d;
-  transform: scaleX(0);
-  transition: transform 250ms ease-in-out;
-  transform-origin: 0% 50%;
-}
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .foot-category-link {
+    gap: 8px;
+  }
 
-.foot-category-title:hover:after {
-  transform: scaleX(1);
+  .copyright-txt {
+    align-items: center;
+    text-align: center;
+  }
 }
