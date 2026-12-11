@@ -2,30 +2,31 @@ import React from "react";
 import { Box, Container, Stack } from "@mui/material";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
+import { useGlobals } from "../../hooks/useGlobals";
 
 const Footers = styled.div`
   width: 100%;
-  height: 590px;
+  min-height: 520px;
   display: flex;
   background: #343434;
   background-size: cover;
 `;
 
 export default function Footer() {
-  const authMember = null;
+  const { authMember } = useGlobals();
 
   return (
     <Footers>
       <Container>
-        <Stack direction="row" sx={{ mt: "94px" }}>
+        <Stack direction="row" sx={{ mt: "45px" }}>
           <Stack direction="column" style={{ width: "340px" }}>
             <Box>
-              <img width={"100px"} src={"/icons/burak.svg"} alt="Burak logo" />
+              <img width={"100px"} src={"/icons/pet-care.png"} alt="Paw & Co logo" />
             </Box>
             <Box className={"foot-desc-txt"}>
-              Focusing on the gourmet Turkish breakfast as well as the youth
-              society, CZN Burak Gurme aims to bring Turkish cuisine back. CZN
-              Burak Gurme creates an illusion with its cuisine.
+              Paw & Co is your one-stop shop for happy, healthy pets. We offer
+              quality food, treats, toys, grooming and accessories for dogs,
+              cats and small animals, all chosen with love and care.
             </Box>
             <Box className="sns-context">
               <img src={"/icons/facebook.svg"} alt="Facebook" />
@@ -34,19 +35,21 @@ export default function Footer() {
               <img src={"/icons/youtube.svg"} alt="YouTube" />
             </Box>
           </Stack>
-          <Stack sx={{ ml: "288px" }} direction="row">
+
+          <Stack sx={{ ml: "290px" }} direction="row">
             <Stack>
               <Box>
                 <Box className={"foot-category-title"}>Sections</Box>
                 <Box className={"foot-category-link"}>
                   <Link to="/">Home</Link>
-                  <Link to="/products">Products</Link>
-                  {authMember && <Link to="/orders">Orders</Link>}
-                  <Link to="/help">Help</Link>
+                  <Link to="/products">Shop</Link>
+                  {authMember && <Link to="/orders">My Orders</Link>}
+                  <Link to="/help">Help & FAQ</Link>
                 </Box>
               </Box>
             </Stack>
-            <Stack sx={{ ml: "100px" }}>
+
+            <Stack sx={{ ml: "290px" }}>
               <Box>
                 <Box className={"foot-category-title"}>Find us</Box>
                 <Box
@@ -59,32 +62,38 @@ export default function Footer() {
                   }}
                 >
                   <Box className={"find-us"} sx={{ display: "flex", flexDirection: "row" }}>
-                    <span>Location :</span>
-                    <div>Downtown, Dubai</div>
+                    <span>Store :</span>
+                    <div>Busan,South Korea</div>
                   </Box>
                   <Box className={"find-us"}>
                     <span>Phone :</span>
-                    <div>+971 4 554 7777</div>
+                    <div>+00 000 000 0000</div>
                   </Box>
                   <Box className={"find-us"}>
                     <span>Email :</span>
-                    <div>devexuz@gmail.com</div>
+                    <div>hello@pawandco.com</div>
                   </Box>
                   <Box className={"find-us"}>
-                    <span>Workingg hours :</span>
-                    <div>Visit 24 hours</div>
+                    <span>Open: 24 hours</span>
+
+                  </Box>
+                  <Box className={"find-us"}>
+                    <span>Delivery :</span>
+                    <div>Fast delivery to your door</div>
                   </Box>
                 </Box>
               </Box>
             </Stack>
           </Stack>
         </Stack>
+
         <Stack
           style={{ border: "1px solid #f7f9f9", width: "100%", opacity: "0.2" }}
           sx={{ mt: "80px" }}
         ></Stack>
         <Stack className={"copyright-txt"}>
-          © Copyright Devex Global, All rights reserved.
+          © {new Date().getFullYear()} Paw & Co. All rights reserved. Made with
+          love for pets 🐾
         </Stack>
       </Container>
     </Footers>

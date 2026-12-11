@@ -337,17 +337,25 @@
 }
 
 /* ===== Brands ===== */
+.products-page .products .brands-logo .review-box img.photo {
+  object-fit: cover;
+  object-position: center 30%;
+}
 
 .products-page .products .brands-logo {
   margin-top: 60px;
   width: 100%;
-  height: 630px;
+  min-height: 630px;
+  /* was a fixed height */
   display: flex;
-  background-color: #0d1518;
+  background-color: #221a0d;
 }
 
 .products-page .products .brands-logo .family-brands {
-  padding-top: 70px;
+  flex: 1;
+  /* fill the full width so the title centers on the page */
+  padding: 70px 40px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -355,31 +363,47 @@
 
 .products-page .products .brands-logo .family-brands .brand-list {
   width: 100%;
+  max-width: 1200px;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
+  flex-wrap: wrap;
+  /* stacks nicely on smaller screens */
+  gap: 40px;
+  /* real spacing instead of space-between */
 }
 
 .products-page .products .brands-logo .category-title {
-  font-family: "Dancing Script";
+  font-family: "Dancing Script", cursive;
   font-style: normal;
   font-weight: 700;
   font-size: 36px;
   line-height: 43px;
   color: #d7b686;
+  text-align: center;
 }
 
 .products-page .products .brands-logo .review-box {
   margin-top: 40px;
   width: 260px;
   height: 350px;
+  flex: 0 0 260px;
+  /* never grow or shrink */
   display: flex;
-  object-fit: fill;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* clips anything that is too big */
+  background-color: #f7f7f7;
   box-shadow: 0px -1px 13px 5px #bab2e3c4;
   border-radius: 20px;
 }
 
 .products-page .products .brands-logo .review-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* logos keep their proportions, no stretching */
   border-radius: 20px;
 }
 

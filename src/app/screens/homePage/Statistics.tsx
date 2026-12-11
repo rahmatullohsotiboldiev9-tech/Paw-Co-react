@@ -13,10 +13,10 @@ interface Stat {
 }
 
 const stats: Stat[] = [
-    { value: 12, suffix: "", label: "Pet Brands", Icon: StorefrontOutlinedIcon },
-    { value: 8, suffix: "", label: "Years of Experience", Icon: WorkspacePremiumOutlinedIcon },
-    { value: 50, suffix: "+", label: "Products", Icon: Inventory2OutlinedIcon },
-    { value: 600, suffix: "+", label: "Happy Pet owners", Icon: FavoriteBorderIcon },
+    { value: 12, suffix: "👑", label: "Pet Brands", Icon: StorefrontOutlinedIcon },
+    { value: 8, suffix: "🤝", label: "Years of Experience", Icon: WorkspacePremiumOutlinedIcon },
+    { value: 55, suffix: "+", label: "Products", Icon: Inventory2OutlinedIcon },
+    { value: 657, suffix: "+", label: "Happy Pet owners", Icon: FavoriteBorderIcon },
 ];
 
 /** Counts from 0 up to `target` once `start` becomes true */

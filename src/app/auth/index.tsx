@@ -134,7 +134,14 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       >
         <Fade in={signupOpen}>
           <Stack direction={"row"} sx={{ ...paperSx, width: "800px" }}>
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
+            <video
+              src="/img/animation.gif.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              style={{ width: "400px", borderRadius: "16px" }}
+            />
             <Stack sx={{ marginLeft: "69px", alignItems: "center" }}>
               <h2 id="transition-modal-title">Signup Form</h2>
               <TextField
@@ -187,7 +194,14 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       >
         <Fade in={loginOpen}>
           <Stack direction={"row"} sx={{ ...paperSx, width: "700px" }}>
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
+            <video
+              src="/img/animationrobo.gif.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              style={{ width: "400px", borderRadius: "16px" }}
+            />
             <Stack
               sx={{
                 marginLeft: "65px",

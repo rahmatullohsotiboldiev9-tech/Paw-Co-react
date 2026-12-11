@@ -167,7 +167,7 @@ export default function OrdersPage() {
             <input
               type={"text"}
               name={"cardCreator"}
-              placeholder={"Justin Robertson"}
+              placeholder={"Richard fatherson"}
               className={"card-input"}
               aria-label="Name on card"
             />
