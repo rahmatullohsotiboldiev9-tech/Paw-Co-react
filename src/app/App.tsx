@@ -25,7 +25,7 @@ function App() {
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
   const [loginOpen, setLoginOpen] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-  const { setAuthMember } = useGlobals();
+  const { authMember, setAuthMember } = useGlobals();
 
   /** HANDLERS */
 
@@ -39,13 +39,13 @@ function App() {
   const handleLogoutRequest = async () => {
     try {
       const member = new MemberService();
+      const name = authMember?.memberNick;
       await member.logout();
-
-      await sweetTopSuccessAlert("success", 700);
+      await sweetTopSuccessAlert(`Thank you, ${name}! We hope you come back again 😉`, 2200);
       setAuthMember(null);
     } catch (err) {
       console.log(err);
-      sweetErrorHandling(Messages.error1);
+      sweetErrorHandling(err).then();
     }
   };
 
