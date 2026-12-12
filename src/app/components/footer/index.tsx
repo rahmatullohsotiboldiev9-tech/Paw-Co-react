@@ -8,8 +8,8 @@ const Footers = styled.div`
   width: 100%;
   min-height: 420px;
   display: flex;
-  background: linear-gradient(180deg, #161d20 0%, #0d1518 100%);
-  border-top: 3px solid #d7b686;
+  background: linear-gradient(180deg, #8ed2f4 0%, #8ed2f4 0% 100%);
+  border-top: 3px solid #a7daeb;
 
   & > .MuiContainer-root {
     flex: 1;

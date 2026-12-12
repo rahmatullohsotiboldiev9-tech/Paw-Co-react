@@ -91,7 +91,7 @@
     font-size: 20px;
     font-weight: 600;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.10em;
     font-variant-numeric: tabular-nums;
     background: linear-gradient(180deg, #f6dcae 0%, #d7b686 55%, #b98f55 100%);
     -webkit-background-clip: text;
@@ -103,12 +103,13 @@
 .homepage .stats-section .stat-label {
     margin: 0;
     font-family: "Poppins", sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(255, 248, 238, 0.72);
+    color: #5a4a33;
+    /* dark warm brown, readable on the white bar */
 }
 
 /* Tablet: 2 x 2 */

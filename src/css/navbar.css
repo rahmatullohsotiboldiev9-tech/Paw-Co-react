@@ -1,10 +1,12 @@
 /* Paw & Co: navbar, banner and basket styles. Replaces src/css/navbar.css */
 
 :root {
-    --nav-bg: rgba(43, 30, 22, 0.78);
-    --nav-text: #fff8ee;
-    --nav-accent: #f29b4b;
-    --nav-accent-hover: #e0832f;
+    --nav-bg: rgba(154, 212, 235, 0.78);
+    --nav-text: #faf7f4;
+    --nav-accent: #fbf9f8;
+    --nav-accent-hover: #80bdec;
+    ;
+    ;
     --nav-dark: #2b1e16;
 }
 
@@ -50,17 +52,17 @@
 }
 
 .banner-slide.slide-2 {
-    background-image: url("/public/img/10.jpg");
+    background-image: url("/public/img/171.jpg");
     animation-delay: 2s;
 }
 
 .banner-slide.slide-3 {
-    background-image: url("/public/img/06.jpg");
+    background-image: url("/public/img/07.jpeg");
     animation-delay: 5s;
 }
 
 .banner-slide.slide-4 {
-    background-image: url("/public/img/07.jpeg");
+    background-image: url("/public/img/19.jpg");
     animation-delay: 8s;
 }
 
@@ -313,20 +315,20 @@
 /* ===== BASKET (light theme) ===== */
 
 .basket-frame {
-    --bk-bg: #fffaf3;
+    --bk-bg: #f7f9fb;
     /* panel */
-    --bk-bar: #fbe6cd;
+    --bk-bar: #96c2e1;
     /* "Cart Products" bar */
-    --bk-border: #f0e1cd;
+    --bk-border: #93c1dd;
     /* soft lines */
     --bk-text: #3a2a1f;
     /* main text */
     --bk-muted: #8a7664;
     /* secondary text */
-    --bk-accent: #f7c58f;
+    --bk-accent: #a1d9f1;
     /* light orange button */
-    --bk-accent-hover: #f2b273;
-    --bk-price: #b2692a;
+    --bk-accent-hover: #88bee8;
+    --bk-price: #020202;
     /* prices */
 
     position: relative;
