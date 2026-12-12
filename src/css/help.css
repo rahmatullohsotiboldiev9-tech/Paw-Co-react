@@ -1,199 +1,362 @@
-/*helpPage*/
+/* ===== Help page: premium style (matches Paw & Co gold + charcoal) ===== */
 .help-page {
-  width: 100%;
-  height: auto;
-  display: flex;
-  background: #f8f8ff;
+  --h-ink: #161b1f;
+  --h-text: #3b4147;
+  --h-muted: #7a8087;
+  --h-gold: #b98f55;
+  --h-gold-light: #d7b686;
+  --h-line: #e6e8eb;
+  --h-bg: #f4f6f8;
+  --h-card: #ffffff;
+
+  min-height: 100vh;
+  padding: 72px 0 96px;
+  background: linear-gradient(180deg, #eaf2f9 0%, var(--h-bg) 320px);
+  font-family: "Poppins", sans-serif;
+  color: var(--h-text);
 }
 
 .help-page .help-container {
-  margin-top: 50px;
-  margin-bottom: 50px;
-  flex-direction: row;
+  max-width: 1040px;
 }
 
+/* ---------- Heading ---------- */
+.help-page .help-hero {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.help-page .help-hero h1 {
+  margin: 0 0 12px;
+  font-family: "Roboto Serif", serif;
+  font-weight: 600;
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--h-ink);
+}
+
+.help-page .help-hero p {
+  max-width: 46ch;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--h-muted);
+}
+
+/* ---------- Tabs ---------- */
 .help-page .help-menu {
-  width: 100%;
-  height: 60px;
   display: flex;
-  flex-direction: row;
   justify-content: center;
-  border-bottom: 1px solid #f8f8ff;
+  margin-bottom: 28px;
 }
 
-.help-page .help-menu .table-list {
-  display: flex;
-  justify-content: space-between;
+.help-page .help-menu>.MuiBox-root {
+  border-bottom: 0 !important;
 }
 
-.help-page .css-1gsv261 {
-  width: 75%;
+.help-page .table_list {
+  min-height: 0;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--h-line);
+  box-shadow: 0 8px 24px rgba(22, 27, 31, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
-.help-page .css-heg063-MuiTabs-flexContainer {
-  justify-content: space-between;
+.help-page .table_list .MuiTabs-indicator {
+  display: none;
 }
 
-.help-page .css-19kzrtu {
-  padding-top: 24px;
+.help-page .table_list .MuiTab-root {
+  min-height: 0;
+  min-width: 110px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--h-muted);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+.help-page .table_list .MuiTab-root:hover {
+  color: var(--h-ink);
+}
+
+.help-page .table_list .MuiTab-root.Mui-selected {
+  color: #fff;
+  background: var(--h-ink);
+}
+
+.help-page .table_list .MuiTab-root.Mui-focusVisible {
+  outline: 2px solid var(--h-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Panels ---------- */
 .help-page .help-main-content {
   width: 100%;
-  height: 1000px;
 }
 
+.help-page .help-main-content .MuiTabPanel-root {
+  padding: 0;
+}
+
+/* ---------- Terms ---------- */
 .help-page .rules-box {
-  padding: 24px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background: #f8f8ff;
-  border: 1px solid #ededed;
-  box-shadow: 0px 20px 30px rgba(25, 25, 46, 0.04);
-  border-radius: 8px;
 }
 
-.rules-box .rules-frame {
+.help-page .rules-frame {
   width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+  max-width: 820px;
+  padding: 48px 56px;
+  border-radius: 24px;
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  box-shadow: 0 18px 50px rgba(22, 27, 31, 0.07);
 }
 
-.rules-box .rules-frame p {
-  border-bottom: 1px solid #dddddd;
-  color: #000000;
-  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: 0.00938em;
+.help-page .rules-frame p {
+  margin: 0;
+  padding: 18px 0 18px 22px;
+  border-left: 2px solid var(--h-gold-light);
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--h-text);
 }
 
+.help-page .rules-frame p+p {
+  margin-top: 6px;
+}
+
+/* ---------- FAQ ---------- */
 .help-page .accordion-menu {
   width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
+  max-width: 820px;
+  margin: 0 auto;
+  gap: 14px;
 }
 
-.help-page .admin-letter-box {
-  padding: 60px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #f8f8ff;
-  border: 1px solid #ededed;
-  box-shadow: 0px 20px 30px rgba(25, 25, 46, 0.04);
-  border-radius: 8px;
+.help-page .accordion-menu .MuiAccordion-root {
+  border-radius: 18px !important;
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  box-shadow: none;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
 }
 
-.help-page .admin-letter-box .admin-letter-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+.help-page .accordion-menu .MuiAccordion-root::before {
+  display: none;
 }
 
-.help-page .admin-letter-container .admin-letter-frame {
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
+.help-page .accordion-menu .MuiAccordion-root.Mui-expanded {
+  margin: 0;
+  border-color: var(--h-gold-light);
+  box-shadow: 0 14px 36px rgba(185, 143, 85, 0.16);
 }
 
-.help-page .admin-letter-frame span {
-  font-family: "ABeeZee";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 28px;
-  color: #140342;
+.help-page .accordion-menu .MuiAccordionSummary-root {
+  padding: 8px 26px;
+  min-height: 64px;
 }
 
-.help-page .admin-letter-frame p {
-  margin-top: 20px;
-  font-family: "Sedan";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+.help-page .accordion-menu .MuiAccordionSummary-content {
+  margin: 14px 0;
 }
 
-.help-page .admin-letter-container .admin-letter-frame {
-  display: flex;
-  flex-direction: column;
-}
-
-.help-page .admin-letter-frame .admin-input-box {
-  margin-top: 30px;
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.help-page .admin-letter-frame .admin-input-box label {
-  font-family: "Verdana";
-  font-style: normal;
-  font-weight: 700;
+.help-page .accordion-menu .MuiAccordionSummary-content .MuiTypography-root {
+  font-family: "Poppins", sans-serif;
   font-size: 16px;
-  line-height: 19px;
-  color: #140342;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--h-ink);
 }
 
-.help-page .admin-letter-frame .admin-input-box input {
-  margin-top: 10px;
-  padding: 20px;
-  width: 100%;
-  height: 60px;
-  display: flex;
-  background: #f8f8ff;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  font-family: "Verdana";
-  font-style: normal;
-  font-weight: 400;
+.help-page .accordion-menu .MuiAccordionSummary-expandIconWrapper {
+  color: var(--h-gold);
+}
+
+.help-page .accordion-menu .MuiAccordionSummary-root.Mui-focusVisible {
+  background: rgba(215, 182, 134, 0.15);
+}
+
+.help-page .accordion-menu .MuiAccordionDetails-root {
+  padding: 0 26px 26px;
+}
+
+.help-page .accordion-menu .MuiAccordionDetails-root .MuiTypography-root {
+  max-width: 68ch;
+  font-family: "Poppins", sans-serif;
   font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+  line-height: 1.8;
+  color: var(--h-text);
 }
 
-.help-page .admin-letter-frame .admin-input-box textarea {
-  margin-top: 10px;
-  padding: 20px;
+/* ---------- Contact ---------- */
+.help-page .admin-letter-box {
+  align-items: center;
+}
+
+.help-page .admin-letter-container {
   width: 100%;
-  height: 150px;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  box-shadow: 0 24px 60px rgba(22, 27, 31, 0.1);
+}
+
+/* left: charcoal panel, the one bold moment on the page */
+.help-page .admin-letter-container>.admin-letter-frame:first-of-type {
   display: flex;
-  background: #f8f8ff;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  font-family: "Verdana";
-  font-style: normal;
-  font-weight: 400;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 420px;
+  padding: 48px 40px;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(215, 182, 134, 0.22) 0%, rgba(215, 182, 134, 0) 60%),
+    var(--h-ink);
+}
+
+.help-page .admin-letter-container>.admin-letter-frame:first-of-type span {
+  font-family: "Roboto Serif", serif;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--h-gold-light);
+}
+
+.help-page .admin-letter-container>.admin-letter-frame:first-of-type p {
+  margin: 14px 0 0;
+  max-width: 30ch;
   font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-/* Help page tabs */
-.help-page .MuiTab-root {
-  color: #9a6d42;
-  /* FAQ, CONTACT (unselected) */
+/* right: form */
+.help-page .admin-letter-container>form.admin-letter-frame {
+  padding: 48px 44px;
 }
 
-.help-page .MuiTab-root.Mui-selected {
-  color: #2b1e16;
-  /* TERMS (selected) */
+.help-page .admin-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.help-page .MuiTabs-indicator {
-  background-color: #f29b4b;
-  /* underline under the active tab */
+.help-page .admin-input-box+.admin-input-box {
+  margin-top: 22px;
+}
+
+.help-page .admin-input-box label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--h-ink);
+}
+
+.help-page .admin-input-box input,
+.help-page .admin-input-box textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--h-line);
+  border-radius: 14px;
+  background: #fafbfc;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  color: var(--h-ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.help-page .admin-input-box textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.help-page .admin-input-box input::placeholder,
+.help-page .admin-input-box textarea::placeholder {
+  color: #a3a9af;
+}
+
+.help-page .admin-input-box input:focus,
+.help-page .admin-input-box textarea:focus {
+  border-color: var(--h-gold);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(215, 182, 134, 0.28);
+}
+
+.help-page .send-btn.MuiButton-root {
+  padding: 12px 34px;
+  border-radius: 999px;
+  background: var(--h-ink);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: none;
+  box-shadow: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.help-page .send-btn.MuiButton-root:hover {
+  background: var(--h-gold);
+  color: var(--h-ink);
+  box-shadow: none;
+}
+
+.help-page .send-btn.MuiButton-root.Mui-focusVisible {
+  outline: 2px solid var(--h-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet / phone ---------- */
+@media (max-width: 800px) {
+  .help-page {
+    padding: 48px 0 72px;
+  }
+
+  .help-page .rules-frame {
+    padding: 28px 22px;
+  }
+
+  .help-page .admin-letter-container {
+    grid-template-columns: 1fr;
+  }
+
+  .help-page .admin-letter-container>.admin-letter-frame:first-of-type {
+    min-height: 0;
+    padding: 36px 28px;
+  }
+
+  .help-page .admin-letter-container>form.admin-letter-frame {
+    padding: 32px 24px;
+  }
+
+  .help-page .table_list .MuiTab-root {
+    min-width: 0;
+    padding: 9px 18px;
+  }
+
+  .help-page .accordion-menu .MuiAccordionSummary-root,
+  .help-page .accordion-menu .MuiAccordionDetails-root {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-page * {
+    transition: none !important;
+  }
 }

@@ -25,18 +25,23 @@ export default function HelpPage() {
   return (
     <div className={"help-page"}>
       <Container className={"help-container"}>
+        <Box className={"help-hero"}>
+          <h1>How can we help?</h1>
+          <p>Read our terms, find quick answers, or send us a message.</p>
+        </Box>
+
         <TabContext value={value}>
           <Box className={"help-menu"}>
             <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
               <Tabs
                 value={value}
                 onChange={handleChange}
-                aria-label="lab API tabs example"
+                aria-label="Help sections"
                 className={"table_list"}
               >
-                <Tab label="TERMS" value={"1"} />
+                <Tab label="Terms" value={"1"} />
                 <Tab label="FAQ" value={"2"} />
-                <Tab label="CONTACT" value={"3"} />
+                <Tab label="Contact" value={"3"} />
               </Tabs>
             </Box>
           </Box>
@@ -55,11 +60,11 @@ export default function HelpPage() {
                 <Stack className={"accordion-menu"}>
                   {faq.map((value, number) => {
                     return (
-                      <Accordion key={number}>
+                      <Accordion key={number} disableGutters>
                         <AccordionSummary
                           expandIcon={<ExpandMoreIcon />}
-                          aria-controls="panel1a-content"
-                          id="panel1a-header"
+                          aria-controls={`faq-content-${number}`}
+                          id={`faq-header-${number}`}
                         >
                           <Typography>{value.question}</Typography>
                         </AccordionSummary>
@@ -75,8 +80,8 @@ export default function HelpPage() {
                 <Stack className={"admin-letter-box"}>
                   <Stack className={"admin-letter-container"}>
                     <Box className={"admin-letter-frame"}>
-                      <span>Contact us!</span>
-                      <p>Fill out below form to send a message!</p>
+                      <span>Contact us</span>
+                      <p>Fill out the form and send us a message.</p>
                     </Box>
                     <form
                       action={"#"}
@@ -84,24 +89,27 @@ export default function HelpPage() {
                       className={"admin-letter-frame"}
                     >
                       <div className={"admin-input-box"}>
-                        <label>Your name</label>
+                        <label htmlFor={"contact-name"}>Your name</label>
                         <input
+                          id={"contact-name"}
                           type={"text"}
                           name={"memberNick"}
                           placeholder={"Type your name here"}
                         />
                       </div>
                       <div className={"admin-input-box"}>
-                        <label>Your email</label>
+                        <label htmlFor={"contact-email"}>Your email</label>
                         <input
-                          type={"text"}
+                          id={"contact-email"}
+                          type={"email"}
                           name={"memberEmail"}
                           placeholder={"Type your email here"}
                         />
                       </div>
                       <div className={"admin-input-box"}>
-                        <label>Message</label>
+                        <label htmlFor={"contact-msg"}>Message</label>
                         <textarea
+                          id={"contact-msg"}
                           name={"memberMsg"}
                           placeholder={"Your message"}
                         ></textarea>
@@ -111,8 +119,12 @@ export default function HelpPage() {
                         justifyContent={"flex-end"}
                         sx={{ mt: "30px" }}
                       >
-                        <Button type={"submit"} variant="contained">
-                          Send
+                        <Button
+                          type={"submit"}
+                          variant="contained"
+                          className={"send-btn"}
+                        >
+                          Send message
                         </Button>
                       </Box>
                     </form>

@@ -34,11 +34,12 @@ interface ProductsProps {
 
 /** Pet shop categories (must match the backend ProductCollection enum) */
 const CATEGORIES: { label: string; value: ProductCollection }[] = [
+  { label: "Animals", value: ProductCollection.ANIMALS },
   { label: "Food", value: ProductCollection.FOOD },
   { label: "Accessories", value: ProductCollection.ACCESSORIES },
   { label: "Health", value: ProductCollection.HEALTH },
   { label: "Bedding", value: ProductCollection.BEDDING },
-  { label: "Other", value: ProductCollection.OTHER },
+
 ];
 
 export default function Products(props: ProductsProps) {

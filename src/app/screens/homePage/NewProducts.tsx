@@ -39,9 +39,7 @@ export default function NewProducts() {
                             {newProducts.length !== 0 ? (
                                 newProducts.map((product: Product) => {
                                     const imagePath = `${serverApi}/${product.productImages[0]}`;
-                                    const sizeVolume = product.productCollection === ProductCollection.Volume
-                                        ? product.productVolume + "l"
-                                        : product.productSize + " size";
+
                                     return (
                                         <Card
                                             key={product._id}
@@ -51,7 +49,7 @@ export default function NewProducts() {
                                             sx={{ cursor: "pointer" }}
                                         >
                                             <CardOverflow>
-                                                <div className="product-sale">{sizeVolume}</div>
+
                                                 <AspectRatio ratio="1">
                                                     <img src={imagePath} alt={product.productName} />
                                                 </AspectRatio>
